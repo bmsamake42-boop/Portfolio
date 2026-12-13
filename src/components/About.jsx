@@ -1,7 +1,17 @@
+import { useContext } from "react";
+import { LanguageContext } from "../App";
 import FadeIn from "./FadeIn";
 import "../App.css";
 
 const About = () => {
+  const { language } = useContext(LanguageContext);
+  const fr = language === "fr";
+  const serviceEnglish = [
+    ["Software design", "Requirements analysis, modeling and software tailored to business needs."],
+    ["Application development", "Modern, reliable and scalable web and desktop applications."],
+    ["Analysis & consulting", "Process review, needs assessment and digital transformation support."],
+    ["Emerging technology", "Exploring and integrating useful new technologies into projects."],
+  ];
   const services = [
     {
       title: "Conception de logiciels",
@@ -57,8 +67,7 @@ const About = () => {
           <FadeIn direction="left" className="lg:w-5/12">
             <div>
               <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 leading-none tracking-tight">
-                Qui<br />
-                <span className="text-blue-600">suis-je ?</span>
+                {fr ? <>Qui<br /><span className="text-blue-600">suis-je ?</span></> : <>Who<br /><span className="text-blue-600">am I?</span></>}
               </h2>
               
               {/* Ligne animée */}
@@ -72,25 +81,25 @@ const About = () => {
           <FadeIn direction="right" delay={0.2} className="lg:w-7/12">
             <div>
               <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-6">
-                Titulaire d'une Licence en Méthodes Informatiques Appliquées à la Gestion
+                {fr ? <>Titulaire d'une Licence en Méthodes Informatiques Appliquées à la Gestion
                 des Entreprises (MIAGE), mon parcours m'a permis d'acquérir des connaissances
-                en informatique, en gestion et en analyse des besoins.
+                en informatique, en gestion et en analyse des besoins.</> : <>I hold a degree in Applied Computer Methods for Business Management (MIAGE), combining a foundation in software, business and requirements analysis.</>}
               </p>
 
               <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-6">
-                Je m'intéresse particulièrement à la conception de logiciels et aux nouvelles
+                {fr ? <>Je m'intéresse particulièrement à la conception de logiciels et aux nouvelles
                 technologies. Curieux et persévérant, j'aime apprendre, expérimenter
-                et enrichir mes compétences à travers des projets concrets.
+                et enrichir mes compétences à travers des projets concrets.</> : <>I’m especially interested in software design and emerging technology. Curious and persistent, I enjoy learning through hands-on projects.</>}
               </p>
 
               {/* Infos rapides */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10">
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">NOM Prénom</p>
+                  <p className="text-sm text-gray-500 mb-1">{fr ? "NOM Prénom" : "FULL NAME"}</p>
                   <p className="font-semibold text-gray-900">SAMAKE Boubacar</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">Localisation</p>
+                  <p className="text-sm text-gray-500 mb-1">{fr ? "Localisation" : "Location"}</p>
                   <p className="font-semibold text-gray-900">Bamako, Mali</p>
                 </div>
                 <div>
@@ -98,8 +107,8 @@ const About = () => {
                   <p className="font-semibold text-gray-900 break-all">bm.samake42@gmail.com</p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">Disponibilité</p>
-                  <p className="font-semibold text-blue-600">Ouvert aux opportunités</p>
+                  <p className="text-sm text-gray-500 mb-1">{fr ? "Disponibilité" : "Availability"}</p>
+                  <p className="font-semibold text-blue-600">{fr ? "Ouvert aux opportunités" : "Open to opportunities"}</p>
                 </div>
               </div>
 
@@ -128,10 +137,10 @@ const About = () => {
           <FadeIn direction="up">
             <div className="text-center mb-12">
               <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-                Mes <span className="text-blue-600">Services</span>
+                {fr ? <>Mes <span className="text-blue-600">Services</span></> : <>My <span className="text-blue-600">Services</span></>}
               </h3>
               <p className="text-gray-500 max-w-2xl mx-auto">
-                Voici les domaines dans lesquels je peux vous accompagner avec passion et rigueur.
+                {fr ? "Voici les domaines dans lesquels je peux vous accompagner avec passion et rigueur." : "Here are the areas where I can support your next project with care and focus."}
               </p>
             </div>
           </FadeIn>
@@ -147,12 +156,12 @@ const About = () => {
 
                   {/* Titre */}
                   <h4 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                    {service.title}
+                    {fr ? service.title : serviceEnglish[index][0]}
                   </h4>
 
                   {/* Description */}
                   <p className="text-gray-500 text-sm leading-relaxed">
-                    {service.description}
+                    {fr ? service.description : serviceEnglish[index][1]}
                   </p>
                 </div>
               </FadeIn>

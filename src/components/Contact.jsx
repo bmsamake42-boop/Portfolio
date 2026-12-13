@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { LanguageContext } from "../App";
 import emailjs from "@emailjs/browser";
 
 // Lucide React : icônes classiques
@@ -19,6 +20,8 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import FadeIn from "./FadeIn";
 
 const Contact = () => {
+  const { language } = useContext(LanguageContext);
+  const fr = language === "fr";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -44,13 +47,13 @@ const Contact = () => {
     },
     {
       icon: <Phone className="w-5 h-5" />,
-      label: "Téléphone",
+      label: fr ? "Téléphone" : "Phone",
       value: "+223 94 70 02 92",
       href: "tel:+22394700292",
     },
     {
       icon: <MapPin className="w-5 h-5" />,
-      label: "Localisation",
+      label: fr ? "Localisation" : "Location",
       value: "Bamako, Mali",
       href: null,
     },
@@ -96,7 +99,7 @@ const Contact = () => {
         loading: false,
         success: false,
         error: true,
-        message: "Veuillez entrer votre nom.",
+        message: fr ? "Veuillez entrer votre nom." : "Please enter your name.",
       });
       return;
     }
@@ -107,7 +110,7 @@ const Contact = () => {
         loading: false,
         success: false,
         error: true,
-        message: "Veuillez entrer une adresse email valide.",
+        message: fr ? "Veuillez entrer une adresse email valide." : "Please enter a valid email address.",
       });
       return;
     }
@@ -118,7 +121,7 @@ const Contact = () => {
         loading: false,
         success: false,
         error: true,
-        message: "Veuillez entrer un sujet.",
+        message: fr ? "Veuillez entrer un sujet." : "Please enter a subject.",
       });
       return;
     }
@@ -129,7 +132,7 @@ const Contact = () => {
         loading: false,
         success: false,
         error: true,
-        message: "Veuillez écrire un message.",
+        message: fr ? "Veuillez écrire un message." : "Please write a message.",
       });
       return;
     }
@@ -159,7 +162,7 @@ const Contact = () => {
         success: true,
         error: false,
         message:
-          "Message envoyé avec succès ! Je vous répondrai rapidement.",
+          fr ? "Message envoyé avec succès ! Je vous répondrai rapidement." : "Message sent successfully! I’ll get back to you soon.",
       });
 
       // Réinitialisation du formulaire
@@ -178,7 +181,7 @@ const Contact = () => {
         success: false,
         error: true,
         message:
-          "Une erreur est survenue. Veuillez réessayer plus tard.",
+          fr ? "Une erreur est survenue. Veuillez réessayer plus tard." : "Something went wrong. Please try again later.",
       });
     }
   };
@@ -198,21 +201,21 @@ const Contact = () => {
 
               {/* Badge */}
               <span className=" text-3xl sm:text-4xl font-bold text-blue-500 inline-block px-4 py-1.5 mb-4 f tracking-wider  rounded-full">
-                CONTACT
+                {fr ? "CONTACT" : "GET IN TOUCH"}
               </span>
 
               {/* Titre */}
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-5">
-                Travaillons <span className="text-blue-500">ensemble</span> 
+                {fr ? <>Travaillons <span className="text-blue-500">ensemble</span></> : <>Let's work <span className="text-blue-500">together</span></>}
               </h2>
 
               {/* Introduction */}
               <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-10">
-                Vous avez un projet, une opportunité professionnelle ou
+                {fr ? <>Vous avez un projet, une opportunité professionnelle ou
                 souhaitez simplement échanger ? Je suis ouvert aux
                 nouvelles collaborations et aux opportunités qui me
                 permettront de mettre mes compétences en pratique et de
-                continuer à progresser. N’hésitez pas à me contacter.
+                continuer à progresser. N’hésitez pas à me contacter.</> : <>Have a project, a professional opportunity, or just want to connect? I’m open to new collaborations where I can put my skills into practice and keep growing. Feel free to reach out.</>}
               </p>
 
               {/* Coordonnées */}
@@ -272,7 +275,7 @@ const Contact = () => {
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-green-600 text-white font-semibold rounded-full hover:bg-green-300 hover:shadow-lg hover:shadow-green-200 transition-all duration-300 active:scale-95"
               >
                 <MessageCircle className="w-5 h-5" />
-                Discuter sur WhatsApp
+                {fr ? "Discuter sur WhatsApp" : "Chat on WhatsApp"}
               </a>
 
             </div>
@@ -301,7 +304,7 @@ const Contact = () => {
                     htmlFor="name"
                     className="block text-sm font-medium text-gray-700 mb-1.5"
                   >
-                    Nom complet <span className="text-red-500">*</span>
+                    {fr ? "Nom complet" : "Full name"} <span className="text-red-500">*</span>
                   </label>
 
                   <input
@@ -310,7 +313,7 @@ const Contact = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="Votre nom"
+                    placeholder={fr ? "Votre nom" : "Your name"}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all duration-300"
                   />
                 </div>
@@ -321,7 +324,7 @@ const Contact = () => {
                     htmlFor="email"
                     className="block text-sm font-medium text-gray-700 mb-1.5"
                   >
-                    Adresse email <span className="text-red-500">*</span>
+                    {fr ? "Adresse email" : "Email address"} <span className="text-red-500">*</span>
                   </label>
 
                   <input
@@ -341,7 +344,7 @@ const Contact = () => {
                     htmlFor="subject"
                     className="block text-sm font-medium text-gray-700 mb-1.5"
                   >
-                    Sujet <span className="text-red-500">*</span>
+                    {fr ? "Sujet" : "Subject"} <span className="text-red-500">*</span>
                   </label>
 
                   <input
@@ -350,7 +353,7 @@ const Contact = () => {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Objet de votre message"
+                    placeholder={fr ? "Objet de votre message" : "Subject of your message"}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all duration-300"
                   />
                 </div>
@@ -361,7 +364,7 @@ const Contact = () => {
                     htmlFor="message"
                     className="block text-sm font-medium text-gray-700 mb-1.5"
                   >
-                    Message <span className="text-red-500">*</span>
+                    {fr ? "Message" : "Message"} <span className="text-red-500">*</span>
                   </label>
 
                   <textarea
@@ -370,7 +373,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     rows={5}
-                    placeholder="Écrivez votre message ici..."
+                    placeholder={fr ? "Écrivez votre message ici..." : "Write your message here..."}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 resize-none focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all duration-300"
                   />
                 </div>
@@ -401,12 +404,12 @@ const Contact = () => {
                   {status.loading ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      Envoi en cours...
+                      {fr ? "Envoi en cours..." : "Sending..."}
                     </>
                   ) : (
                     <>
                       <Send className="w-5 h-5" />
-                      Envoyer le message
+                      {fr ? "Envoyer le message" : "Send message"}
                     </>
                   )}
 

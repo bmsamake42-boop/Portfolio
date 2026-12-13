@@ -1,8 +1,19 @@
+import { useContext } from "react";
+import { LanguageContext } from "../App";
 import FadeIn from "./FadeIn";
 import Fond from "../assets/arr_skills.png";
 import { TypeAnimation } from "react-type-animation";
 
 const Skills = () => {
+  const { language } = useContext(LanguageContext);
+  const fr = language === "fr";
+  const skillEnglish = {
+    "Analyse des besoins": "Requirements analysis",
+    "Modélisation (Merise, UML)": "Modeling (Merise, UML)",
+    "Conception de bases de données": "Database design",
+    "Rédaction de spécifications": "Writing specifications",
+    "Intelligence Artificielle": "Artificial intelligence",
+  };
   const skillsData = [
     {
       title: "Analyse & Conception",
@@ -146,14 +157,14 @@ const Skills = () => {
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-bold text-blue-500 mb-3">
               <TypeAnimation
-                sequence={["Compétences", 5000, "Connaissances", 5000]}
+                sequence={fr ? ["Compétences", 5000, "Connaissances", 5000] : ["Skills", 5000, "Expertise", 5000]}
                 wrapper="span"
                 speed={50}
                 repeat={Infinity}
               />
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Les compétences derrière mes réalisations
+              {fr ? "Les compétences derrière mes réalisations" : "The skills behind my work"}
             </p>
           </div>
         </FadeIn>
@@ -170,7 +181,7 @@ const Skills = () => {
                 
                 {/* Titre de la catégorie */}
                 <h3 className="text-lg font-semibold text-blue-500 mb-5">
-                  {skill.title}
+                  {fr ? skill.title : ["Analysis & design", "Technologies", "Tools"][index]}
                 </h3>
 
                 {/* Grille de compétences */}
@@ -187,7 +198,7 @@ const Skills = () => {
                         {item.icon}
                       </div>
                       <span className="text-sm font-medium text-gray-700">
-                        {item.name}
+                        {fr ? item.name : skillEnglish[item.name] || item.name}
                       </span>
                     </div>
                   ))}

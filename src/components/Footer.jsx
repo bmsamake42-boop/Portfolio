@@ -1,14 +1,18 @@
-import { ArrowUp, Mail, MapPin, Phone} from "lucide-react";
+﻿import { ArrowUp, Mail, MapPin, Phone} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Logo from "../assets/Logo.jpeg"
+import { useContext } from "react";
+import { LanguageContext } from "../App";
 
 const Footer = () => {
+  const { language } = useContext(LanguageContext);
+  const fr = language === "fr";
   const currentYear = new Date().getFullYear();
 
   const navigation = [
     { label: "Accueil", href: "#home" },
     { label: "Qui suis-je ?", href: "#about" },
-    { label: "Compétences", href: "#skills" },
+    { label: "Comp\u00e9tences", href: "#skills" },
     { label: "Projets", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ];
@@ -21,7 +25,7 @@ const Footer = () => {
     },
     {
       icon: <FaLinkedin />,
-      href: "https://linkedin.com/in/boubacar-samaké-510790388",
+      href: "https://linkedin.com/in/boubacar-samakÃ©-510790388",
       label: "LinkedIn",
     },
   ];
@@ -41,13 +45,13 @@ const Footer = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
 
-          {/* Présentation */}
+          {/* PrÃ©sentation */}
           <div className="lg:col-span-2">
 
            <a
             href="#home"
             className="inline-flex items-center mb-5"
-            aria-label="Retour à l'accueil"
+            aria-label="Retour Ã  l'accueil"
             >
             <img
                 src={Logo}
@@ -57,13 +61,10 @@ const Footer = () => {
             </a>
 
             <p className="text-gray-600 leading-relaxed max-w-md mb-6">
-              Développeur passionné par la conception
-              d'applications et de solutions numériques.
-              J'aime transformer les idées en expériences
-              modernes, utiles et accessibles.
-            </p>
+              {fr ? "D\u00e9veloppeur passionn\u00e9 par la conception d'applications et de solutions num\u00e9riques. J'aime transformer les id\u00e9es en exp\u00e9riences modernes, utiles et accessibles." : "Developer passionate about building applications and digital solutions. I turn ideas into modern, useful and accessible experiences."}
+                          </p>
 
-            {/* Réseaux sociaux */}
+            {/* RÃ©seaux sociaux */}
             <div className="flex items-center gap-3">
 
               {socialLinks.map((social) => (
@@ -89,12 +90,12 @@ const Footer = () => {
           <div>
 
             <h3 className="text-blue-500 font-bold text-lg mb-6">
-              Navigation
+              {fr ? "Navigation" : "Explore"}
             </h3>
 
             <ul className="space-y-4">
 
-              {navigation.map((item) => (
+              {navigation.map((item, index) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
@@ -102,7 +103,7 @@ const Footer = () => {
                     hover:translate-x-1 inline-block
                     transition-all duration-300"
                   >
-                    {item.label}
+                    {fr ? item.label : ["Home", "About", "Skills", "Projects", "Contact"][index]}
                   </a>
                 </li>
               ))}
@@ -114,7 +115,7 @@ const Footer = () => {
           <div>
 
             <h3 className="text-blue-500 font-bold text-lg mb-6">
-              Restons en contact
+              {fr ? "Restons en contact" : "Get in touch"}
             </h3>
 
             <div className="space-y-5">
@@ -155,7 +156,7 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Ligne de séparation */}
+      {/* Ligne de sÃ©paration */}
       <div className="border-t border-blue-100">
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -164,11 +165,11 @@ const Footer = () => {
 
             {/* Copyright */}
             <p className="text-sm text-gray-500 text-center">
-              © {currentYear}{" "}
+              {"\u00a9"} {currentYear}{" "}
               <span className="font-semibold text-blue-600">
-                Boubacar Samaké
+                {"Boubacar Samak\u00e9"}
               </span>
-              . Tous droits réservés.
+              {fr ? ". Tous droits r\u00e9serv\u00e9s." : ". All rights reserved."}
             </p>
 
             {/* Retour en haut */}
@@ -193,3 +194,5 @@ const Footer = () => {
 };
 
 export default Footer;
+
+

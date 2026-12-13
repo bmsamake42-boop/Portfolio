@@ -1,15 +1,19 @@
+﻿import { useContext } from "react";
+import { LanguageContext } from "../App";
 import Photo from "../assets/photo.jpeg";
 import FondAccueil from "../assets/arr_acc.png";
 import { TypeAnimation } from "react-type-animation";
 import FadeIn from "./FadeIn";
 
 const Accueil = () => {
+  const { language } = useContext(LanguageContext);
+  const isFrench = language === "fr";
   return (
     <section
       id="home"
       className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
     >
-      {/* Image d'arrière-plan floue et éclaircie */}
+      {/* Image d'arriÃ¨re-plan floue et Ã©claircie */}
       <img
         src={FondAccueil}
         alt=""
@@ -19,7 +23,7 @@ const Accueil = () => {
         blur-md brightness-125 scale-105"
       />
 
-      {/* Voile blanc pour améliorer la lisibilité */}
+      {/* Voile blanc pour amÃ©liorer la lisibilitÃ© */}
       <div className="absolute inset-0 bg-white/55"></div>
 
       {/* Contenu */}
@@ -27,7 +31,7 @@ const Accueil = () => {
 
         <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
 
-          {/* Texte de présentation */}
+          {/* Texte de prÃ©sentation */}
           <FadeIn
             direction="left"
             delay={0.2}
@@ -35,7 +39,7 @@ const Accueil = () => {
           >
 
             <p className="text-blue-700 font-medium mb-3 tracking-wide">
-              Bonjour, je suis
+              {isFrench ? "Bonjour, je suis" : "Hello, I'm"}
             </p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-gray-900 leading-tight mb-4">
@@ -44,14 +48,7 @@ const Accueil = () => {
 
             <h2 className="text-2xl sm:text-4xl text-gray-700 font-medium mb-6 italic">
               <TypeAnimation
-                sequence={[
-                  "Développeur",
-                  2000,
-                  "Développeur junior",
-                  2000,
-                  "Passionné du numérique",
-                  2000,
-                ]}
+                sequence={isFrench ? ["D\u00e9veloppeur", 2000, "D\u00e9veloppeur junior", 2000, "Passionn\u00e9 du num\u00e9rique", 2000] : ["Developer", 2000, "Junior developer", 2000, "Digital enthusiast", 2000]}
                 wrapper="span"
                 speed={50}
                 repeat={Infinity}
@@ -59,10 +56,9 @@ const Accueil = () => {
             </h2>
 
             <p className="text-gray-700 text-base sm:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
-              Je crois en un numérique qui ne se contente pas d'être esthétique,
-              mais qui apporte de réelles solutions.
-              À travers chaque projet, je cherche à associer technologie,
-              créativité et simplicité pour créer des expériences utiles et durables.
+              {isFrench
+                ? "Je crois en un num\u00e9rique qui ne se contente pas d'\u00eatre esth\u00e9tique, mais qui apporte de r\u00e9elles solutions. \u00c0 travers chaque projet, je cherche \u00e0 associer technologie, cr\u00e9ativit\u00e9 et simplicit\u00e9 pour cr\u00e9er des exp\u00e9riences utiles et durables."
+                : "I believe digital should be more than beautiful: it should solve real problems. I combine technology, creativity and simplicity to build useful experiences that last."}
             </p>
 
             {/* Boutons */}
@@ -74,7 +70,7 @@ const Accueil = () => {
                 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-300
                 transition-all duration-300 active:scale-95"
               >
-                Voir mes projets
+                {isFrench ? "Voir mes projets" : "Explore my work"}
               </a>
 
               <a
@@ -83,7 +79,7 @@ const Accueil = () => {
                 hover:bg-blue-600 hover:text-white
                 transition-all duration-300 active:scale-95"
               >
-                Me contacter
+                {isFrench ? "Me contacter" : "Get in touch"}
               </a>
 
             </div>
@@ -96,18 +92,20 @@ const Accueil = () => {
             className="flex-1 flex justify-center lg:justify-end"
           >
 
-            <div className="relative">
+            <div className="profile-frame relative">
 
-              {/* Cercle décoratif */}
-              <div className="absolute -inset-4 bg-blue-400 rounded-full blur-2xl opacity-40"></div>
+              <div className="profile-halo" aria-hidden="true" />
+              <div className="profile-outline" aria-hidden="true" />
 
               <img
                 src={Photo}
                 alt="Photo de profil de Boubacar"
-                className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96
-                object-cover rounded-full border-4 border-white shadow-2xl
-                hover:scale-105 transition-transform duration-500"
+                className="profile-image relative object-cover shadow-2xl"
               />
+
+              <div className="profile-tag"><span className="profile-tag-dot" /> Bamako, Mali</div>
+              <div className="profile-signature"><span>BS</span><i /><small>DEVELOPPEUR</small></div>
+              <span className="profile-index" aria-hidden="true">01 / 01</span>
 
             </div>
           </FadeIn>
@@ -119,3 +117,4 @@ const Accueil = () => {
 };
 
 export default Accueil;
+

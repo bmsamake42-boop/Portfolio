@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { LanguageContext } from "../App";
 import FadeIn from "./FadeIn";
 import Project1 from "../assets/img_kolosi.png";
 import Project2 from "../assets/img_ds_sugu.png";
@@ -21,6 +22,8 @@ import DounkafaShot6 from "../assets/ds_c6.png";
 
 
 const Projects = () => {
+  const { language } = useContext(LanguageContext);
+  const fr = language === "fr";
   const [selectedImage, setSelectedImage] = useState(null);
 
   const projects = [
@@ -61,7 +64,7 @@ const Projects = () => {
         <FadeIn>
           <div className="text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-bold text-blue-500 mb-3">
-              Projets
+              {fr ? "Projets" : "Selected projects"}
             </h2>
 
             <div className="mx-auto mt-2 w-20 h-1.5 bg-blue-100 rounded-full relative overflow-hidden">
@@ -69,8 +72,7 @@ const Projects = () => {
             </div>
 
             <p className="text-gray-600 text-lg max-w-2xl mx-auto mt-4">
-              Les projets que j'ai réalisé pour mettre en pratique mes compétences et
-              connaissances.
+              {fr ? "Les projets que j'ai réalisés pour mettre en pratique mes compétences et connaissances." : "A selection of projects where I put my skills and ideas into practice."}
             </p>
           </div>
         </FadeIn>
@@ -92,7 +94,7 @@ const Projects = () => {
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
                     <span className="opacity-0 group-hover:opacity-100 text-white text-sm font-medium bg-black/40 px-3 py-1 rounded-full transition-opacity">
-                      Agrandir
+                      {fr ? "Agrandir" : "View image"}
                     </span>
                   </div>
                 </div>
@@ -103,18 +105,22 @@ const Projects = () => {
                   </h3>
 
                   <p className="text-gray-600 text-sm leading-relaxed mb-6 min-h-[80px]">
-                    {project.description}
+                    {fr
+                      ? project.description
+                      : project.id === 1
+                        ? "Inventory management and product movement tracking, with real-time stock updates and an interactive dashboard."
+                        : "A food marketplace connecting sellers and customers through product catalogs, orders and delivery tracking."}
                   </p>
 
                    <h3 className="text-sm font-semibold text-blue-500 mb-3">
-                    <span>Acteurs : </span>{project.acteurs}
+                    <span>{fr ? "Acteurs : " : "Users: "}</span>{fr ? project.acteurs : project.id === 1 ? "Administrator, inventory manager" : "Administrator, seller, customer"}
                   </h3>
 
                   {/* Zone Captures d'écran */}
                   {project.screenshots && project.screenshots.length > 0 && (
                     <div className="mb-6">
                       <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wide">
-                        Aperçus du projet
+                        {fr ? "Aperçus du projet" : "Project previews"}
                       </p>
                       <div className="grid grid-cols-3 gap-2">
                         {project.screenshots.map((shot, i) => (
@@ -155,7 +161,7 @@ const Projects = () => {
                         rel="noopener noreferrer"
                         className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-all duration-300"
                       >
-                        Voir
+                        {fr ? "Voir" : "Live demo"}
                       </a>
                     )}
 
@@ -171,7 +177,7 @@ const Projects = () => {
                       hover:from-blue-700 hover:via-sky-400 hover:to-white
                       transition-all duration-300`}
                     >
-                      Code
+                      {fr ? "Code" : "Source code"}
                     </a>
                   </div>
                 </div>
